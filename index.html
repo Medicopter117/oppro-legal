@@ -28,6 +28,16 @@
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #0a0c10; }
   ::-webkit-scrollbar-thumb { background: #23262e; border-radius: 999px; }
+  .form-input {
+    background: #0e1015;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #e2e8f0;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: rgba(99,102,241,0.6);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+  }
 </style>
 </head>
 <body class="min-h-screen bg-[#0a0c10] text-slate-300 font-sans">
@@ -178,6 +188,111 @@
             <strong class="text-slate-300">Hinweis:</strong> Für eine schnelle Bearbeitung bitten wir darum, Anfragen per E-Mail zu stellen.
             Eine telefonische Erreichbarkeit wird gemäß § 5 DDG für nicht-gewerbliche Projekte nicht vorgeschrieben.
           </p>
+        </section>
+
+        <!-- Kontaktformular -->
+        <section id="kontaktformular" class="scroll-mt-10 group">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11 12l-4 1 1-4 8.586-8.586z"/></svg>
+            </div>
+            <h2 class="text-2xl font-black text-white uppercase italic tracking-tight">Kontaktformular</h2>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-[#111318] border border-white/5">
+            <p class="text-sm text-slate-500 mb-6 leading-relaxed">
+              Alternativ könnt ihr uns auch direkt über das folgende Formular erreichen. Eure Nachricht wird
+              per E-Mail an uns weitergeleitet.
+            </p>
+
+            <form
+              id="contact-form"
+              action="https://formspree.io/f/mppzdazz"
+              method="POST"
+              class="space-y-5"
+            >
+              <div>
+                <label for="name" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3 text-sm font-medium"
+                  placeholder="Dein Name"
+                >
+              </div>
+
+              <div>
+                <label for="email" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">E-Mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="_replyto"
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3 text-sm font-medium"
+                  placeholder="deine@email.de"
+                >
+              </div>
+
+              <div>
+                <label for="subject" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Betreff</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="_subject"
+                  class="form-input w-full rounded-xl px-4 py-3 text-sm font-medium"
+                  placeholder="Worum geht es?"
+                >
+              </div>
+
+              <div>
+                <label for="message" class="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">Nachricht</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3 text-sm font-medium resize-none"
+                  placeholder="Deine Nachricht an uns..."
+                ></textarea>
+              </div>
+
+              <!-- Honeypot-Feld gegen Spam-Bots -->
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+              <div class="flex items-start gap-3 pt-2">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  required
+                  class="mt-1 accent-primary w-4 h-4 shrink-0"
+                >
+                <label for="privacy" class="text-xs text-slate-500 leading-relaxed">
+                  Ich habe die Hinweise zur Datenverarbeitung im Rahmen dieses Kontaktformulars zur Kenntnis
+                  genommen. Meine Angaben werden ausschließlich zur Bearbeitung meiner Anfrage genutzt.
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                Nachricht senden
+              </button>
+
+              <p id="form-status" class="text-sm text-center font-bold hidden"></p>
+            </form>
+
+            <p class="mt-6 text-xs text-slate-600 italic">
+              Das Formular wird über den Dienst <strong class="text-slate-400">Formspree</strong> verarbeitet.
+              Beim Absenden werden die eingegebenen Daten (Name, E-Mail-Adresse, Nachricht sowie technisch
+              bedingt die IP-Adresse) an Formspree, Inc. übermittelt und von dort per E-Mail an uns
+              weitergeleitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. f DSGVO. Weitere Informationen:
+              <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Formspree-Datenschutzerklärung</a>.
+            </p>
+          </div>
         </section>
 
         <!-- Projektart -->
@@ -369,6 +484,7 @@
     { id: "verantwortlich", title: "Verantwortlich" },
     { id: "anschrift", title: "Anschrift" },
     { id: "kontakt", title: "Kontakt" },
+    { id: "kontaktformular", title: "Kontaktformular" },
     { id: "rechtliches", title: "Projektart" },
     { id: "haftung-inhalte", title: "Haftung für Inhalte" },
     { id: "haftung-links", title: "Haftung für Links" },
@@ -417,6 +533,43 @@
   const stand = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long" });
   document.getElementById("last-update").textContent = stand;
   document.getElementById("last-update-2").textContent = stand;
+
+  // Kontaktformular per Fetch an Formspree senden (ohne Seiten-Reload)
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const submitBtn = form.querySelector("button[type=submit]");
+    submitBtn.disabled = true;
+    submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { "Accept": "application/json" }
+      });
+
+      status.classList.remove("hidden", "text-red-400", "text-green-400");
+      if (response.ok) {
+        status.textContent = "Danke! Deine Nachricht wurde erfolgreich gesendet.";
+        status.classList.add("text-green-400");
+        form.reset();
+      } else {
+        status.textContent = "Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreib uns direkt per E-Mail.";
+        status.classList.add("text-red-400");
+      }
+    } catch (err) {
+      status.classList.remove("hidden");
+      status.textContent = "Verbindungsfehler. Bitte versuche es erneut oder schreib uns direkt per E-Mail.";
+      status.classList.add("text-red-400");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+    }
+  });
 </script>
 
 </body>
